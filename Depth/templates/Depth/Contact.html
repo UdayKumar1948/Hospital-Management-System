@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: url("{% static 'images/hospital-bg2.jpg' %}") no-repeat
+          center center/cover;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+
+      .contact-container {
+        max-width: 600px;
+        margin: 3rem auto;
+        background: rgba(214, 233, 236, 0.95);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      h1 {
+        text-align: center;
+        color: #0077b6;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #10a8e5ff;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+      }
+
+      button {
+        width: 100%;
+        padding: 0.7rem;
+        background: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #005f8a;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: 8px 12px;
+        background-color: #0077b6;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .back-button:hover {
+        background-color: #005f8a;
+      }
+
+      .logo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto 1rem;
+        border: 3px solid #0077b6;
+      }
+
+      .footer {
+        background: #0077b6;
+        color: white;
+        text-align: center;
+        padding: 5.5rem 1rem; /* bada padding */
+        margin-top: 2.5rem;
+        border-top: 6px solid #005f8a;
+      }
+
+      .footer-title {
+        font-size: 20px; /* bada font */
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .footer-info {
+        font-size: 16px; /* info thoda bada */
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .footer .social-links a {
+        color: #ffdd00;
+        text-decoration: none;
+        margin: 0 8px;
+        font-weight: bold;
+        font-size: 16px; /* social link bhi bada */
+        transition: 0.3s;
+      }
+
+      .footer .social-links a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      footer {
+        background-color: #005f73;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="contact-container">
+      <!-- Hospital Logo -->
+      <img
+        src="{% static 'images/hospital-logo.png' %}"
+        alt="Hospital Logo"
+        class="logo"
+      />
+
+      <h1>Contact Us</h1>
+      <a href="{% url 'Depth:home' %}" class="back-button">← Back to Home</a>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input
+          type="text"
+          name="fathersName"
+          placeholder="Your Father's Name"
+          required
+        />
+        <input type="text" name="phone" placeholder="Your Phone No" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="text" name="address" placeholder="Your Address" required />
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Footer Section -->
+      <footer>
+        <p>&copy; 2025 Hospital. All rights reserved.</p>
+    <footer class="footer">
+      <div class="footer-container">
+        <p>
+          📍 Address:Main Street, Ranchi City, India <br />
+          ☎ Phone: +91 98765 43210 | ✉ Email:info@kalyanhospital.com
+        </p>
+        <div class="social-links">
+         <a href="https://www.facebook.com/" target="_blank">Facebook</a>  
+         <a href="https://twitter.com/" target="_blank">Twitter</a>  
+         <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

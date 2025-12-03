@@ -1,0 +1,301 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Departments</title>
+  <link rel="stylesheet" href="{% static 'Depth/style.css' %}">
+  <style>    
+    
+bo/* ===== Body ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+.heading-container {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ===== Heading ===== */
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 40px auto 30px;
+  padding: 15px 25px;
+  width: fit-content;
+  background: linear-gradient(135deg, #ff512f, #dd2476); /* Red → Pink gradient */
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: fadeDown 1s ease;
+}
+ 
+
+/* ===== Container ===== */
+.departments-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeUp 1s ease;
+}
+
+/* ===== Card ===== */
+.department-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.department-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Card Image ===== */
+.department-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.department-card:hover img {
+  transform: scale(1.1);
+}
+
+/* ===== Card Content ===== */
+.department-card-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.department-card-content h2 {
+  font-size: 1.6rem;
+  color: #00796b;
+  margin-bottom: 12px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.department-card:hover .department-card-content h2 {
+  color: #004d40;
+}
+
+.department-card-content p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+/* ===== Button ===== */
+.view-more-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #00796b, #26a69a);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-more-btn:hover {
+  background: linear-gradient(135deg, #004d40, #00897b);
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 121, 107, 0.5);
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  animation: fadeIn 0.5s;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 25px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 550px;
+  position: relative;
+  animation: zoomIn 0.4s ease;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.close:hover {
+  color: #000;
+  transform: rotate(90deg);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .departments-container {
+    padding: 15px;
+  }
+
+  .department-card-content h2 {
+    font-size: 1.3rem;
+  }
+}
+/* ===== Back to Home Button ===== */
+.back-home-btn {
+  display: inline-block;
+  margin: 10px auto 40px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #2980b9, #2c3e50); /* Blue gradient */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.back-home-btn:hover {
+  background: linear-gradient(135deg, #1c5980, #172a3a);
+  transform: translateY(-3px);
+}
+
+ 
+  </style>
+</head>
+<body>
+ <div class="heading-container">
+  <h1>All Departments</h1>
+  <a href="{% url 'Depth:home' %}" class="back-home-btn">Back to Home</a>
+</div>
+
+  <div class="departments-container">
+    {% for dept in departments %}
+      <div class="department-card" data-name="{{ dept.name }}" 
+           data-description="{{ dept.description }}" 
+           data-head="{{ dept.head }}"
+           data-contact="{{ dept.contact_number }}"
+           data-location="{{ dept.location }}"
+           data-timings="{{ dept.timings }}">
+        {% if dept.image %}
+          <img src="{{ dept.image.url }}" alt="{{ dept.name }}">
+        {% endif %}
+        <div class="department-card-content">
+          <h2>{{ dept.name }}</h2>
+          <p>{{ dept.description|truncatechars:100 }}</p>
+          <button class="view-more-btn">View More</button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Modal -->
+  <div id="deptModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <p><strong>Head:</strong> <span id="modalHead"></span></p>
+      <p><strong>Contact:</strong> <span id="modalContact"></span></p>
+      <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+      <p><strong>Timings:</strong> <span id="modalTimings"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('deptModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalName = document.getElementById('modalName');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalHead = document.getElementById('modalHead');
+    const modalContact = document.getElementById('modalContact');
+    const modalLocation = document.getElementById('modalLocation');
+    const modalTimings = document.getElementById('modalTimings');
+    const closeBtn = document.querySelector('.close');
+
+    document.querySelectorAll('.view-more-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.department-card');
+        modalImg.src = card.querySelector('img') ? card.querySelector('img').src : '';
+        modalImg.alt = card.dataset.name;
+        modalName.innerText = card.dataset.name;
+        modalDesc.innerText = card.dataset.description;
+        modalHead.innerText = card.dataset.head;
+        modalContact.innerText = card.dataset.contact;
+        modalLocation.innerText = card.dataset.location;
+        modalTimings.innerText = card.dataset.timings;
+        modal.style.display = 'block';
+      });
+    });
+
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; }
+  </script>
+</body>
+</html>

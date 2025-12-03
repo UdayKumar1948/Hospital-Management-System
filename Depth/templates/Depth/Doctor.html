@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Directory</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .search-filter {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem auto;
+      padding: 0.5rem;
+      max-width: 800px;
+    }
+    .search-filter input,
+    .search-filter select {
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      width: 250px;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .card h3 {
+      margin: 0.5rem 0;
+      color: #0077b6;
+    }
+    .card p {
+      margin: 0.2rem 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Doctor Directory</h1>
+    <a href="{% url 'Depth:home' %}">← Back to Home</a>
+  </header>
+
+  <!-- Search doctor !-->
+  <div class="search-filter">
+    <input type="text" id="searchInput" placeholder="Search by name or email..." onkeyup="filterDoctors()">
+    <select id="specialtyFilter" onchange="filterDoctors()">
+      <option value="">All Specialties</option>
+      {% for doctor in doctors %}
+        <option value="{{ doctor.specialty }}">{{ doctor.specialty }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Doctor Cards -->
+  <main id="doctorList">
+    {% for doctor in doctors %}
+      <div class="card" data-name="{{ doctor.name|lower }}" data-email="{{ doctor.email|lower }}" data-specialty="{{ doctor.specialty|lower }}">
+        {% if doctor.photo %}
+          <img src="{{ doctor.photo.url }}" alt="{{ doctor.name }}">
+        {% endif %}
+        <h3><a href="mailto:{{ doctor.email }}">{{ doctor.name }}</a></h3>
+        <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+        <p><strong>Email:</strong> {{ doctor.email }}</p>
+        <p><strong>Available Days:</strong> {{ doctor.available_days }}</p>
+      </div>
+    {% empty %}
+      <p>No doctors available.</p>
+    {% endfor %}
+  </main>
+
+  <script>
+    function filterDoctors() {
+      let searchInput = document.getElementById("searchInput").value.toLowerCase();
+      let specialtyFilter = document.getElementById("specialtyFilter").value.toLowerCase();
+      let cards = document.querySelectorAll("#doctorList .card");
+
+      cards.forEach(card => {
+        let name = card.getAttribute("data-name");
+        let email = card.getAttribute("data-email");
+        let specialty = card.getAttribute("data-specialty");
+
+        if ((name.includes(searchInput) || email.includes(searchInput)) &&
+            (specialtyFilter === "" || specialty === specialtyFilter)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+

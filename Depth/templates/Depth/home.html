@@ -1,0 +1,670 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalyug Sanjeevani Hospital</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* Header */
+      header {
+        background-color: #074855ff;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+      }
+
+      header h1 {
+        margin-bottom: 10px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background-color: #0a9396;
+        color: #fff;
+        padding: 60px 70px;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+
+      .hero button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        background-color: #94d2bd;
+        color: #000;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .hero button:hover {
+        background-color: #e9d8a6;
+      }
+
+      /* Services Section ke liye */
+      .services {
+        padding: 60px 20px;
+        background: rgba(252, 254, 255, 1);
+        text-align: center;
+        min-height: 400px;
+        min-width: 100%;
+      }
+
+      .services h3 {
+        font-size: 32px;
+        color: #0077b6;
+        margin-bottom: 30px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* Services list grid */
+      .services ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        max-width: 900px;
+        display: grid;
+        gap: 25px;
+      }
+
+      /* service box  ke liye css*/
+      .services li {
+        background: #e3f2fd;
+        height: 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        opacity: 0; /* Scroll animation ke liye */
+        transform: translateY(30px);
+      }
+
+      /* Scroll ke baad show ke liye */
+      .services li.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hover effect */
+      .services li:hover {
+        background: #bde0fe;
+        transform: translateY(-8px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Icon style */
+      .services li i {
+        font-size: 32px;
+        color: #0077b6;
+        margin-bottom: 10px;
+      }
+
+      /* Sidebar style */
+      nav {
+        width: 220px;
+        height: 100vh;
+        background-color: #2c3e50;
+        color: white;
+        position: fixed;
+        left: -220px;
+        top: 0;
+        padding-top: 20px;
+        transition: 0.3s ease;
+      }
+
+      nav.active {
+        left: 0;
+      }
+
+      nav ul {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        padding: 10px 20px;
+        display: block;
+        transition: background 0.3s;
+      }
+
+      nav ul li a:hover {
+        background: #34495e;
+        border-radius: 5px;
+      }
+
+      /* Page content */
+      .content {
+        margin-left: 0;
+        padding: 20px;
+        transition: margin-left 0.3s ease;
+      }
+
+      .content.shift {
+        margin-left: 220px;
+      }
+
+      /* Hamburger menu */
+      .menu-toggle {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 24px;
+        color: #07ff03ff;
+        cursor: pointer;
+        z-index: 1000;
+      }
+
+      /* General Sections */
+      section {
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 1000px;
+        background-color: #e9f5f5;
+        border-radius: 8px;
+      }
+
+      section h1,
+      section h2,
+      section h3 {
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      section p {
+        font-size: 1rem;
+        margin: 10px 0;
+        text-align: justify;
+      }
+
+      /* Images */
+      img {
+        width: 100%;
+        max-height: 800px;
+        object-fit: cover;
+        margin: 20px 0;
+      }
+
+      .footer {
+        background: #0077b6;
+        color: white;
+        text-align: center;
+        padding: 5.5rem 1rem; /* bada padding */
+        margin-top: 2.5rem;
+        border-top: 6px solid #005f8a;
+      }
+
+      .footer-title {
+        font-size: 20px; /* bada font */
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .footer-info {
+        font-size: 16px; /* info thoda bada */
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .footer .social-links a {
+        color: #ffdd00;
+        text-decoration: none;
+        margin: 0 8px;
+        font-weight: bold;
+        font-size: 16px; /* social link bhi bada */
+        transition: 0.3s;
+      }
+
+      .footer .social-links a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      footer {
+        background-color: #005f73;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+      }
+
+      /* Iframes & Videos */
+      iframe,
+      video {
+        display: block;
+        margin: 10px auto;
+        width: 90%;
+        max-width: 720px;
+        height: 400px;
+        border: none;
+        border-radius: 10px;
+      }
+
+      /* Doctor Section */
+      .doctor {
+        padding: 2rem;
+        background: #f4f8fbff;
+        text-align: center;
+        min-height: 400px;
+        min-width: 100%;
+      }
+
+      .doctor h1 {
+        font-size: 2rem;
+        color: #0077b6;
+        margin-bottom: 2rem;
+      }
+
+      /* Doctor List */
+      .doctor-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      /* Doctor Card */
+      .doctor-card {
+        background: #f3dbdbfe;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 260px;
+        padding: 1.2rem;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Doctor Image */
+      .doctor-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+      }
+
+      /* Doctor Name */
+      .doctor-card h2 {
+        font-size: 1.3rem;
+        margin: 0.5rem 0;
+        color: #0077b6;
+      }
+
+      /* Doctor Details */
+      .doctor-card p {
+        margin: 0.4rem 0;
+        color: #444;
+        font-size: 0.95rem;
+      }
+
+      /* Email link */
+      .doctor-card a {
+        color: #0077b6;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .doctor-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .doctor-list {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      /* Emergency Section */
+      .emergency {
+        background: linear-gradient(135deg, #7a0b0bff, #287895ff);
+        color: #fff;
+        padding: 3rem 1rem;
+        min-height: 400px;
+        min-width: 100%;
+      }
+
+      .emergency-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        max-width: 1100px;
+        margin: auto;
+        gap: 2rem;
+      }
+
+      .emergency-content {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .emergency h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .emergency p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      .emergency-info h2 {
+        font-size: 1.5rem;
+        margin: 1rem 0;
+      }
+
+      .emergency-info h3 {
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+      }
+
+      .emergency a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .emergency-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.8rem 2rem;
+        background: #3e0d7dff;
+        color: #ae1313ff;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: 0.3s ease;
+      }
+
+      .emergency-btn:hover {
+        background: #f0f0f0ff;
+        transform: scale(1.05);
+      }
+
+      /* Right Side Image */
+      .emergency-pic {
+        flex: 1;
+        min-width: 300px;
+        text-align: center;
+      }
+
+      .emergency-pic img {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+     
+
+    </style>
+  </head>
+  <body>
+    <!-- Hamburger button -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <header>
+      <h1>KALYUG SANJEEVANI HOSPITAL</h1>
+      <nav id="sidebar">
+        <ul>
+          <li>
+            <a href="{% url 'Depth:home' %}"
+              ><i class="fa-solid fa-house"></i> Home</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:doctor' %}"
+              ><i class="fa-solid fa-user-doctor"></i> Doctors</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:services' %}"
+              ><i class="fa-solid fa-stethoscope"></i> Services</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:appointment' %}"
+              ><i class="fa-solid fa-calendar-check"></i> Appointments</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:patient' %}"
+              ><i class="fa-solid fa-user"></i> Patient Login</a
+            >
+          </li>
+          <li>
+          <a href="{% url 'Depth:profile' %}">
+           <i class="fa-solid fa-user-doctor"></i> Patient Profile</a
+          > 
+          </li>
+          <li>
+            <a href="{% url 'Depth:department' %}"
+              ><i class="fa-solid fa-building"></i> Department Details</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:dashboard' %}"
+              ><i class="fa-solid fa-gauge"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="{% url 'Depth:contact' %}"
+              ><i class="fa-solid fa-phone"></i> Contact</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Your Health, Our Priority</h2>
+      <p style="text-align: center;">
+        Book appointments, consult top doctors, and access world-class care.
+      </p>
+      <button onclick="bookAppointment()">Book Now</button>
+    </section>
+
+    <div>
+      <img
+        src="https://www.rafaeldelahoz.com/img/projects/health/003-01.jpg"
+        alt=""
+      />
+    </div>
+
+    <section class="services">
+      <h3>Our Services</h3>
+      <ul>
+        <li><i class="fa-solid fa-heart-pulse"></i> Cardiology</li>
+        <li><i class="fa-solid fa-ribbon"></i> Cancer Department</li>
+        <li><i class="fa-solid fa-brain"></i> Neurology</li>
+        <li><i class="fa-solid fa-bone"></i> Orthopedics</li>
+        <li><i class="fa-solid fa-vials"></i> Diagnostics</li>
+      </ul>
+    </section>
+
+    <section class="doctor">
+      <h1>Our Doctors</h1>
+
+      <div class="doctor-list">
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+          {% if doctor.photo %}
+          <img src="{{ doctor.photo.url }}" alt="{{ doctor.name }}" />
+          {% endif %}
+          <h2>{{ doctor.name }}</h2>
+          <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:{{ doctor.email }}">{{ doctor.email }}</a>
+          </p>
+          <p><strong>Available Days:</strong> {{ doctor.available_days }}</p>
+        </div>
+        {% empty %}
+        <p>No doctors available.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="emergency">
+      <div class="emergency-container">
+        <!-- Left Side Content -->
+        <div class="emergency-content">
+          <h1>🚑 Emergency Care</h1>
+          <p>
+            If you are facing a medical emergency, please call our helpline
+            immediately.
+          </p>
+          <div class="emergency-info">
+            <h2>
+              📞 24/7 Helpline: <a href="tel:+919876543210">+91 98765 43210</a>
+            </h2>
+            <h3>🏥 Location: Kalyug Sanjeevani Hospital, City Center</h3>
+          </div>
+          <a href="tel:+919876543210" class="emergency-btn">Call Now</a>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="emergency-pic">
+          <img
+            src="{% static 'images/emergency.jpg' %}"
+            alt="Emergency Ambulance"
+          />
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- Footer Section -->
+      <footer>
+        <p>&copy; 2025 Hospital. All rights reserved.</p>
+    <footer class="footer">
+      <div class="footer-container">
+        <p>
+          📍 Address:Main Street, Ranchi City, India <br />
+          ☎ Phone: +91 98765 43210 | ✉ Email:info@kalyanhospital.com
+        </p>
+        <div class="social-links">
+         <a href="https://www.facebook.com/" target="_blank">Facebook</a>  
+         <a href="https://twitter.com/" target="_blank">Twitter</a>  
+         <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function bookAppointment() {
+        window.location.href = "appointment";
+      }
+
+      const items = document.querySelectorAll(".services li");
+      window.addEventListener("scroll", () => {
+        const trigger = window.innerHeight * 0.85;
+        items.forEach((item, index) => {
+          const itemTop = item.getBoundingClientRect().top;
+          if (itemTop < trigger) {
+            setTimeout(() => {
+              item.classList.add("show");
+            }, index * 200);
+          }
+        });
+      });
+
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("active");
+     }  
+   
+  // Sidebar toggle
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+  }
+
+  // Auto close sidebar when link clicked (for mobile)
+  document.querySelectorAll("#sidebar a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("sidebar").classList.remove("active");
+    });
+  });
+
+  // Smooth scroll for in-page links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute("href")).scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  });
+
+  // Back to top button
+  const backToTop = document.createElement("button");
+  backToTop.innerText = "↑";
+  backToTop.style.cssText =
+    "position:fixed; bottom:25px; right:25px; padding:10px 15px; border:none; border-radius:50%; background:#0077b6; color:white; font-size:20px; cursor:pointer; display:none; z-index:999;";
+  document.body.appendChild(backToTop);
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+      backToTop.style.display = "block";
+    } else {
+      backToTop.style.display = "none";
+    }
+  });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+
+
+    </script>
+  </body>
+</html>  

@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .profile-card {
+        background: #fff;
+        width: 420px;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        animation: fadeIn 0.8s ease-in-out;
+        position: relative;
+      }
+      .profile-card h2 {
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 26px;
+        font-weight: 700;
+      }
+      .profile-info {
+        text-align: left;
+        margin-top: 15px;
+      }
+      .profile-info p {
+        font-size: 16px;
+        margin: 12px 0;
+        padding: 10px 15px;
+        background: #f8faff;
+        border-radius: 8px;
+        border-left: 5px solid #007bff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+      .btn-container {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logout-btn a {
+        display: inline-block;
+        background: #ff4d4d;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .logout-btn a:hover {
+        background: #cc0000;
+      }
+      .home-btn a {
+        display: inline-block;
+        background: #007bff;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .home-btn a:hover {
+        background: #0056b3;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-card">
+      <h2>My Profile</h2>
+
+      {% if patient %}
+      <div class="profile-info">
+        <p><strong>Name:</strong> {{ patient.user.first_name }} {{ patient.user.last_name }}</p>
+        <p><strong>Email:</strong> {{ patient.user.email }}</p>
+        <p><strong>Contact:</strong> {{ patient.contact_number }}</p>
+        <p><strong>Age:</strong> {{ patient.age }}</p>
+        <p><strong>Gender:</strong> {{ patient.gender }}</p>
+        <p><strong>Address:</strong> {{ patient.address }}</p>
+      </div>
+      {% else %}
+      <div class="profile-info">
+        <p style="border-left-color: red;">User details not found or you are not logged in properly.</p>
+      </div>
+      {% endif %}
+
+      <div class="btn-container">
+        <div class="home-btn">
+             <a href="{% url 'Depth:home' %}">Back Home</a>
+        </div>
+
+        <div class="logout-btn">
+    <form action="{% url 'logout' %}" method="post" id="logoutForm">
+        {% csrf_token %}
+        <button type="submit" onclick="return confirm('Are you sure you want to logout?')" 
+                style="background: #ff4d4d; color: white; padding: 10px 20px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600;">
+            Logout
+        </button>
+    </form>
+</div>
+
+    <script>
+      // Ab ye code kaam karega kyunki upar id="logoutBtn" add kar diya hai
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", function (event) {
+          const confirmLogout = confirm("Are you sure you want to logout?");
+          if (!confirmLogout) {
+            event.preventDefault(); // Cancel logout
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

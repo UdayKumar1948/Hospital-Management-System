@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Services</title>
+    <link rel="stylesheet" href="{% static 'Depth/style.css' %}">
+  </head>
+  <style> 
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("images/hospital-bg.jpg") no-repeat center center/cover;
+  background-attachment: fixed; /* smooth parallax effect */
+  color: #333;
+}
+
+/* Main Container */
+.container {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(235, 247, 246, 0.95); /* transparent overlay */
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Heading */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #0077b6;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #0077b6;
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+/* Back Button */
+.back-button {
+  display: inline-block;
+  margin-bottom: 2rem;
+  padding: 12px 18px;
+  background: #0077b6;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #005f8a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 119, 182, 0.3);
+}
+
+/* Search Box */
+#serviceSearch {
+  width: 80%;
+  max-width: 450px;
+  padding: 12px;
+  margin-bottom: 2rem;
+  border: 2px solid #0077b6;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#serviceSearch:focus {
+  border-color: #005f8a;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.4);
+}
+
+/* Services Grid */
+#servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+}
+
+/* Service Card */
+.service-card {
+  background: #f8fdff;
+  border: 1px solid #95c2d0ff;
+  border-radius: 12px;
+  padding: 1.8rem 1.2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 119, 182, 0.25);
+}
+
+.service-card h3 {
+  font-size: 20px;
+  color: #0077b6;
+  margin-bottom: 0.8rem;
+}
+
+.service-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+  <body>
+    <div class="container">
+      <h1>Our Services</h1>
+      <center>
+        <a href="{% url 'Depth:home' %}" class="back-button">← Back to Home</a>
+      </center>
+
+      <input type="text" id="serviceSearch" placeholder="Search services..." />
+
+      <div id="servicesGrid">
+        <!-- Service cards will be injected here -->
+      </div>
+    </div>
+
+   
+
+    <script>
+      const services = [
+        { name: "Cardiology", description: "Heart care and diagnostics." },
+        { name: "Orthopedics", description: "Bone, joint, and spine treatments." },
+        { name: "Neurology", description: "Brain and nervous system care." },
+        { name: "Pediatrics", description: "Child health and wellness." },
+        { name: "Emergency Care", description: "24/7 urgent medical services." },
+        { name: "Radiology", description: "X-rays, MRIs, and imaging services." },
+        { name: "Dermatology", description: "Skin care and treatments." },
+        { name: "Oncology", description: "Cancer diagnosis and treatment." },
+      ];
+
+      const grid = document.getElementById("servicesGrid");
+      const search = document.getElementById("serviceSearch");
+
+      function renderServices(filter = "") {
+        grid.innerHTML = "";
+        const filtered = services.filter(
+          (service) =>
+            service.name.toLowerCase().includes(filter.toLowerCase()) ||
+            service.description.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        filtered.forEach((service) => {
+          const card = document.createElement("div");
+          card.className = "service-card"; // ✅ fixed here
+          card.innerHTML = `
+            <h3>${service.name}</h3>
+            <p>${service.description}</p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      search.addEventListener("input", () => {
+        renderServices(search.value);
+      });
+
+      renderServices();
+    </script>
+  </body>
+</html>

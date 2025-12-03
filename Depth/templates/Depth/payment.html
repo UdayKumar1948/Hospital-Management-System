@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Payment App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f6ff;
+      margin: 0;
+      padding: 30px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .method-select {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .method-select button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #e0e0e0;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .method-select button.active {
+      background: #4CAF50;
+      color: white;
+    }
+    .form-section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .upi-apps {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .upi-apps img {
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border-radius: 10px;
+      border: 1px solid #eee;
+    }
+    .upi-apps img:hover {
+      transform: scale(1.1);
+      border-color: #4CAF50;
+    }
+    button.confirm-btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button.confirm-btn:hover {
+      background-color: #45a049;
+    }
+    #confirmation {
+      display: none;
+      text-align: center;
+      font-weight: bold;
+      color: green;
+      margin-top: 15px;
+      padding: 10px;
+      background: #e8f5e9;
+      border-radius: 5px;
+    }
+    .back-button {
+      display: inline-block;
+      margin: 1rem 0;
+      padding: 10px 15px;
+      background-color: #0077b6;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .back-button:hover {
+      background-color: #005f8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Payment Portal</h2>
+    <a href="{% url 'Depth:home' %}" class="back-button">← Back to Home</a>
+
+    <div class="method-select">
+      <button onclick="selectMethod('upi')" id="btn-upi">UPI</button>
+      <button onclick="selectMethod('card')" id="btn-card">Card</button>
+      <button onclick="selectMethod('netbanking')" id="btn-netbanking">Netbanking</button>
+    </div>
+
+   <div id="upi" class="form-section">
+      <label>Select UPI App:</label>
+      <div class="upi-apps">
+        <div class="upi-option">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Google_Pay_Logo.svg" alt="G-pay">
+        </div>
+        <div class="upi-option">
+          <img src="https://download.logo.wine/logo/PhonePe/PhonePe-Logo.wine.png" alt="PhonePe">
+        </div>
+        <div class="upi-option">
+          <img src="https://download.logo.wine/logo/Paytm/Paytm-Logo.wine.png" alt="Paytm">
+        </div>
+      </div>
+      <input type="text" id="upiId" placeholder="Enter UPI ID (e.g. name@upi)">
+    </div>
+
+    <div id="card" class="form-section">
+      <input type="text" id="cardNumber" placeholder="Card Number">
+      <input type="text" id="expiry" placeholder="Expiry MM/YY">
+      <input type="text" id="cvv" placeholder="CVV">
+    </div>
+
+    <div id="netbanking" class="form-section">
+      <select id="bankSelect" onchange="showBankDetails()">
+        <option value="">Select Bank</option>
+        <option value="sbi">SBI</option>
+        <option value="hdfc">HDFC</option>
+        <option value="icici">ICICI</option>
+      </select>
+      <div id="bankDetails" style="display:none;">
+        <input type="text" id="accountNumber" placeholder="Account Number">
+        <input type="text" id="ifsc" placeholder="IFSC Code">
+      </div>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+    <div id="confirmation">✅ Payment Successful! Redirecting...</div>
+  </div>
+
+  <script>
+    let currentMethod = null;
+
+    function selectMethod(method) {
+      currentMethod = method;
+      ['upi', 'card', 'netbanking'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+        document.getElementById('btn-' + id).classList.remove('active');
+      });
+      document.getElementById(method).style.display = 'block';
+      document.getElementById('btn-' + method).classList.add('active');
+    }
+
+    function showBankDetails() {
+      const bank = document.getElementById('bankSelect').value;
+      document.getElementById('bankDetails').style.display = bank ? 'block' : 'none';
+    }
+
+    function confirmPayment() {
+      if (!currentMethod) {
+        alert("Please select a payment method");
+        return;
+      }
+
+      let valid = false;
+
+      if (currentMethod === 'upi') {
+        valid = document.getElementById('upiId').value.trim() !== "";
+      }
+      if (currentMethod === 'card') {
+        valid = document.getElementById('cardNumber').value &&
+                document.getElementById('expiry').value &&
+                document.getElementById('cvv').value;
+      }
+      if (currentMethod === 'netbanking') {
+        valid = document.getElementById('bankSelect').value &&
+                document.getElementById('accountNumber').value &&
+                document.getElementById('ifsc').value;
+      }
+
+      if (!valid) {
+        alert("Please fill all required details!");
+        return;
+      }
+
+      // Show success message
+      document.getElementById('confirmation').style.display = "block";
+
+      // Redirect to dashboard after 2 sec
+      setTimeout(() => {
+        window.location.href = "{% url 'Depth:dashboard' %}";  
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

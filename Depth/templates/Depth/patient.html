@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Portal - Sign In / Sign Up</title>
+    <style>
+      /* ---------- General Styling ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: url("https://img.freepik.com/free-photo/modern-equipped-hospital-room_23-2148962492.jpg")
+          no-repeat center center/cover;
+      }
+
+      .container {
+        width: 380px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+        position: absolute;
+        background-image: url("https://img.freepik.com/free-vector/medical-healthcare-background-with-hexagonal-shapes_1017-26363.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(100px);
+        display: none;
+      }
+
+      .show {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(0);
+        display: block;
+      }
+
+      .logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .logo img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .input-group {
+        margin-bottom: 15px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #444;
+      }
+
+      .input-group input,
+      .input-group textarea,
+      .input-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus {
+        border-color: #3505f5ff;
+        box-shadow: 0 0 5px rgba(28, 193, 77, 0.6);
+      }
+
+      .btn {
+        width: 100%;
+        padding: 12px;
+        background: #6fd014ff;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #e81640ff;
+      }
+
+      .toggle-link {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      .toggle-link a {
+        color: #b012c5ff;
+        cursor: pointer;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        background-color: #033d05ff;
+        color: #fff;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .back-button:hover {
+        background-color: #1a0280ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .back-button::before {
+        content: "←";
+        margin-right: 8px;
+        font-weight: bold;
+      }
+      .back-container {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      /* Messages Style */
+      .msg {
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        text-align: center;
+        font-weight: bold;
+      }
+      .msg.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;}
+      .msg.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;}
+    </style>
+  </head>
+  <body>
+    
+    <div class="container show" id="LoginForm">
+      <div class="logo">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png"
+          alt="Doctor Logo"
+        />
+      </div>
+      <h2>Patient Login</h2>
+      
+      {% if messages %} 
+        {% for message in messages %}
+          <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %} 
+      {% endif %}
+      
+      <form method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+          <label for="Login-name">Patient Name</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="Login-password">Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <button class="btn" type="submit" name="login">Login</button>
+      </form>
+      
+      <div class="toggle-link">
+        <p>Don’t have an account? <a onclick="toggleForms()">Register</a></p>
+      </div>
+      <div class="back-container">
+        <a href="{% url 'Depth:home' %}" class="back-button">Back to Home</a>
+      </div>
+    </div>
+
+    <div class="container hidden" id="RegisterForm">
+      <div class="logo">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png"
+          alt="Doctor Logo"
+        />
+      </div>
+      <h2>Patient Register</h2>
+      
+      {% if messages %} 
+        {% for message in messages %}
+          <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %} 
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        
+        <div class="input-group">
+          <label for="Register-name">Patient Name</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter full name"
+            required
+          />
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-email">Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-password">Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="Register-confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            name="confirm_password"
+            placeholder="Repeat your password"
+            required
+          />
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-contact">Contact Number</label>
+          <input
+            type="text"
+            name="contact_number"
+            placeholder="Enter contact number"
+            required
+          />
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-age">Age</label>
+          <input type="number" name="age" placeholder="Enter age" required />
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-gender">Gender</label>
+          <select name="gender" required>
+            <option value="">-- Select Gender --</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="Register-address">Address</label>
+          <textarea
+            name="address"
+            rows="3"
+            placeholder="Enter your address"
+          ></textarea>
+        </div>
+        
+        <button class="btn" type="submit" name="register">Register</button>
+      </form>
+      
+      <div class="toggle-link">
+        <p>Already have an account? <a onclick="toggleForms()">Login</a></p>
+      </div>
+       <div class="back-container">
+        <a href="{% url 'Depth:home' %}" class="back-button">Back to Home</a>
+      </div>
+    </div>
+
+    <script>
+      function toggleForms() {
+        var loginForm = document.getElementById("LoginForm");
+        var registerForm = document.getElementById("RegisterForm");
+
+        if (loginForm.classList.contains("show")) {
+          // Hide Login, Show Register
+          loginForm.classList.remove("show");
+          loginForm.classList.add("hidden");
+          
+          registerForm.classList.remove("hidden");
+          registerForm.classList.add("show");
+        } else {
+          // Hide Register, Show Login
+          registerForm.classList.remove("show");
+          registerForm.classList.add("hidden");
+          
+          loginForm.classList.remove("hidden");
+          loginForm.classList.add("show");
+        }
+      }
+    </script>
+  </body>
+</html>
